@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hacked by SCREAM</title>
+  <meta name="description" content="SCREAM were here">
+  <meta property="og:title" content="HaCkeD By U.S.S.R GrouP">
+  <meta property="og:description" content="Scream were here">
+  <meta property="og:image" content="https://animesher.com/orig/0/72/728/7283/animesher.com_kaneki-amazing-anime-gif-728332.gif">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      color: #0f0;
+      font-family: 'Share Tech Mono', monospace;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      color: red;
+      text-shadow: 0 0 10px red, 0 0 20px #ff0000;
+      animation: flicker 1.5s infinite;
+      margin-top: 50px;
+      z-index: 1;
+      position: relative;
+    }
+
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+      }
+      20%, 24%, 55% {
+        opacity: 0.2;
+      }
+    }
+
+    .glow-text {
+      font-size: 1.3em;
+      color: white;
+      text-shadow: 0 0 5px #0f0, 0 0 10px #0f0;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .gif {
+      width: 600px;
+      max-width: 90%;
+      border: 3px solid red;
+      box-shadow: 0 0 15px red;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      background-color: transparent;
+      color: #0f0;
+      border: 2px solid #0f0;
+      padding: 10px 25px;
+      text-decoration: none;
+      font-size: 1.1em;
+      transition: all 0.3s ease;
+      z-index: 1;
+      position: relative;
+    }
+
+    .btn:hover {
+      background-color: #0f0;
+      color: black;
+      box-shadow: 0 0 15px #0f0;
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.9em;
+      color: gray;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body onclick="playAudio()">
+
+  <h1>HaCkeD By U.S.S.R GrouP</h1>
+
+  <img src="https://animesher.com/orig/0/72/728/7283/animesher.com_kaneki-amazing-anime-gif-728332.gif" alt="Hacked" class="gif">
+
+  <div class="glow-text">
+    Control is an illusion we build to protect ourselves,<br>
+    but who protects you when I arrive?
+  </div>
+
+  <a href="https://discord.gg/p8Xjac2J" class="btn" target="_blank">Join Discord</a>
+
+  <div class="footer">
+    Greetz: bo7, MH7, SA6i, Abu sh3aq, WalD - And you.
+  </div>
+
+  <audio id="audio" autoplay loop hidden>
+    <source src="https://a.top4top.io/m_221052xf01.mp3" type="audio/mpeg">
+  </audio>
+
+  <canvas id="matrixCanvas" style="position: fixed; top:0; left:0; z-index:0;"></canvas>
+
+  <script>
+    // Matrix Background
+    const canvas = document.getElementById("matrixCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#0F0";
+      ctx.font = fontSize + "px monospace";
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = letters.charAt(Math.floor(Math.random() * letters.length));
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+
+    setInterval(drawMatrix, 33);
+
+    // Glitch Text
+    setInterval(() => {
+      const h1 = document.querySelector("h1");
+      if (h1) {
+        h1.style.textShadow = `
+          ${Math.random() * 5}px ${Math.random() * 5}px red,
+          ${-Math.random() * 5}px ${-Math.random() * 5}px blue
+        `;
+      }
+    }, 120);
+
+    // Shake Screen
+    setInterval(() => {
+      document.body.style.marginLeft = Math.random() > 0.5 ? '1px' : '-1px';
+      document.body.style.marginTop = Math.random() > 0.5 ? '1px' : '-1px';
+    }, 80);
+
+    // Play Audio on Click
+    function playAudio() {
+      const audio = document.getElementById("audio");
+      if (audio) audio.play();
+    }
+  </script>
+
+</body>
+</html>
